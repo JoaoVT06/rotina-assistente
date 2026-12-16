@@ -20,25 +20,63 @@ Uma sugestão de rotina que inclui, por prioridade, as tarefas que cabem no temp
 
 Armazenamento local, sem necessidade de servidores ou contas.
 
-⚙️ Funcionalidades implementadas
+📌 Funcionalidades implementadas
 
-Painel: métricas de total, pendentes, concluídas e tempo pendente; prévia das três primeiras tarefas pendentes; atalhos para as outras seções.
+📊 Painel
 
-Tarefas: listagem de tarefas em cartões; filtros por status e prioridade; limpeza de filtros; ações para concluir, cancelar e remover tarefas pendentes.
+Métricas de total, pendentes, concluídas e tempo pendente;
 
-Confirmação e proteção: remoção exige confirmação; a remoção é bloqueada quando há título duplicado; a criação também recusa títulos duplicados.
+Prévia das três primeiras tarefas pendentes;
 
-Nova tarefa: formulário com título, descrição, duração em minutos e prioridade; validação de título obrigatório, duração maior que zero e ausência de título duplicado.
+Atalhos para as outras seções.
 
-Rotina: escolha de tempo disponível em horas ou minutos; organização das tarefas pendentes por prioridade; exibição de tarefas incluídas e não incluídas; resumo de tempo usado, tempo restante e contagens.
+📋 Tarefas
 
-Navegação: sidebar com menu, marca e destaque da página ativa; as páginas são carregadas por roteamento na aplicação Streamlit.
+Listagem de tarefas em cartões;
 
-Persistência: as tarefas são salvas em tarefas.json na raiz do projeto.
+Filtros por status e prioridade;
+
+Limpeza de filtros;
+
+Ações para concluir, cancelar e remover tarefas pendentes.
+
+🔒 Confirmação e proteção
+
+Remoção exige confirmação;
+
+A remoção é bloqueada quando há título duplicado;
+
+A criação também recusa títulos duplicados.
+
+➕ Nova tarefa
+
+Formulário com título, descrição, duração em minutos e prioridade;
+
+Validação de título obrigatório, duração maior que zero e ausência de título duplicado.
+
+🗓️ Rotina
+
+Escolha de tempo disponível em horas ou minutos;
+
+Organização das tarefas pendentes por prioridade;
+
+Exibição de tarefas incluídas e não incluídas;
+
+Resumo de tempo usado, tempo restante e contagens.
+
+🧭 Navegação
+
+Sidebar com menu, marca e destaque da página ativa;
+
+As páginas são carregadas por roteamento na aplicação Streamlit.
+
+💾 Persistência
+
+As tarefas são salvas em tarefas.json na raiz do projeto.
 
 A sugestão de rotina é apenas um cálculo de apoio: ela não altera o status das tarefas. Tarefas concluídas ou canceladas não são incluídas na rotina.
 
-🛠️ Tecnologias utilizadas
+🚀 Tecnologias utilizadas
 
 🐍 Python 3.13.6 — ambiente atual utilizado para executar o projeto.
 
@@ -91,7 +129,7 @@ venv/, .venv/ e __pycache__/ são ambientes/caches locais e não fazem parte do 
 
 tarefas.json é criado localmente para armazenar os dados das tarefas e deve ser tratado como arquivo privado. Ele é ignorado pelo Git e, portanto, não faz parte da estrutura publicada no repositório.
 
-🚀 Instalação e execução no Windows/PowerShell
+⚙️ Instalação e execução no Windows/PowerShell
 
 Ambiente virtual existente
 
@@ -158,7 +196,7 @@ Todos os dados ficam locais no computador. Não há sincronização em nuvem, ba
 
 O .gitignore deste projeto já ignora tarefas.json para evitar publicar acidentalmente esses dados.
 
-📌 Estado atual
+📍 Estado atual
 
 A interface Streamlit está implementada e utilizável localmente. Este conjunto de arquivos iniciais de publicação inclui o README, as dependências e o .gitignore. Testes automatizados, CI e licença podem ser adicionados em etapas futuras, se desejado.
 
