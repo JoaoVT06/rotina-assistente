@@ -1,4 +1,4 @@
-# Assistente de Rotina
+🗓️ Assistente de Rotina
 
 Assistente de Rotina
 
@@ -6,21 +6,21 @@ O Assistente de Rotina é uma aplicação web local, construída com Streamlit, 
 
 A aplicação foi pensada como uma ferramenta simples e pessoal: os dados ficam salvos localmente em um arquivo JSON, sem banco de dados, nuvem, autenticação ou integrações externas.
 
-Objetivo e problema
+🎯 Objetivo e problema
 
 O problema é a organização das tarefas do dia a dia: muitas vezes as pendências não têm prioridade clara nem uma estimativa de tempo para serem executadas. O Assistente de Rotina busca resolver isso com:
 
-um cadastro simples de tarefas, com título, descrição, duração e prioridade;
+Um cadastro simples de tarefas, com título, descrição, duração e prioridade;
 
-uma visão rápida do total de tarefas, pendentes, concluídas e tempo pendente;
+Uma visão rápida do total de tarefas, pendentes, concluídas e tempo pendente;
 
-filtros para encontrar tarefas por status e prioridade;
+Filtros para encontrar tarefas por status e prioridade;
 
-uma sugestão de rotina que inclui, por prioridade, as tarefas que cabem no tempo disponível;
+Uma sugestão de rotina que inclui, por prioridade, as tarefas que cabem no tempo disponível;
 
-armazenamento local, sem necessidade de servidores ou contas.
+Armazenamento local, sem necessidade de servidores ou contas.
 
-Funcionalidades implementadas
+⚙️ Funcionalidades implementadas
 
 Painel: métricas de total, pendentes, concluídas e tempo pendente; prévia das três primeiras tarefas pendentes; atalhos para as outras seções.
 
@@ -38,21 +38,21 @@ Persistência: as tarefas são salvas em tarefas.json na raiz do projeto.
 
 A sugestão de rotina é apenas um cálculo de apoio: ela não altera o status das tarefas. Tarefas concluídas ou canceladas não são incluídas na rotina.
 
-Tecnologias utilizadas
+🛠️ Tecnologias utilizadas
 
-Python 3.13.6 — ambiente atual utilizado para executar o projeto.
+🐍 Python 3.13.6 — ambiente atual utilizado para executar o projeto.
 
-Streamlit 1.68.0 — framework da interface web e da navegação entre páginas.
+⚡ Streamlit 1.68.0 — framework da interface web e da navegação entre páginas.
 
-Pydantic 2.14.1 — modelos e validação dos dados de tarefa.
+✅ Pydantic 2.14.1 — modelos e validação dos dados de tarefa.
 
-JSON — persistência local em tarefas.json.
+📄 JSON — persistência local em tarefas.json.
 
-Biblioteca padrão do Python — json, os, pathlib, enum, html e __future__.
+📦 Biblioteca padrão do Python — json, os, pathlib, enum, html e future.
 
 Não há banco de dados, framework frontend separado, build, JavaScript próprio, autenticação, integração cloud ou dependência externa de CDN. A interface usa CSS/HTML customizado dentro do Streamlit.
 
-Estrutura de pastas e arquivos
+📁 Estrutura de pastas e arquivos
 
 App.rotina/
 ├── README.md
@@ -81,7 +81,7 @@ App.rotina/
         ├── routine.py
         └── tasks.py
 
-Observações:
+📌 Observações
 
 interface.py é o ponto de entrada principal da aplicação web.
 
@@ -91,9 +91,9 @@ venv/, .venv/ e __pycache__/ são ambientes/caches locais e não fazem parte do 
 
 tarefas.json é criado localmente para armazenar os dados das tarefas e deve ser tratado como arquivo privado. Ele é ignorado pelo Git e, portanto, não faz parte da estrutura publicada no repositório.
 
-Instalação e execução no Windows/PowerShell
+🚀 Instalação e execução no Windows/PowerShell
 
-Com o ambiente virtual existente
+Ambiente virtual existente
 
 No PowerShell, desde a raiz do projeto:
 
@@ -130,7 +130,7 @@ No CMD, a ativação é venv\Scripts\activate no lugar de .\venv\Scripts\Activat
 
 O caminho C:\caminho\para\App.rotina deve ser substituído pelo local real da pasta do projeto.
 
-CLI legada
+💻 CLI legada
 
 A versão em console app.py pode ser executada com:
 
@@ -138,27 +138,27 @@ A versão em console app.py pode ser executada com:
 
 Ela é uma ferramenta secundária/legada. A interface principal é a aplicação Streamlit iniciada com streamlit run interface.py.
 
-Persistência local em JSON
+💾 Persistência local em JSON
 
 As tarefas são armazenadas em tarefas.json, na raiz do projeto. O arquivo é criado/atualizado quando uma tarefa é adicionada, concluída, cancelada ou removida. Se tarefas.json não existir, a aplicação começa com uma lista vazia e pode criar o arquivo ao salvar a primeira tarefa.
 
 O modelo de tarefa inclui:
 
-título;
+Título;
 
-descrição opcional;
+Descrição opcional;
 
-duração em minutos;
+Duração em minutos;
 
-prioridade (baixa, média ou alta);
+Prioridade (baixa, média ou alta);
 
-status (pendente, concluída ou cancelada).
+Status (pendente, concluída ou cancelada).
 
 Todos os dados ficam locais no computador. Não há sincronização em nuvem, backup automático, banco de dados ou contas de usuário. Como o arquivo contém informações pessoais de rotina, ele não deve ser publicado no GitHub e deve ser tratado como dado privado. Para preservar uma cópia, faça backup manual do tarefas.json quando necessário.
 
 O .gitignore deste projeto já ignora tarefas.json para evitar publicar acidentalmente esses dados.
 
-Estado atual
+📌 Estado atual
 
 A interface Streamlit está implementada e utilizável localmente. Este conjunto de arquivos iniciais de publicação inclui o README, as dependências e o .gitignore. Testes automatizados, CI e licença podem ser adicionados em etapas futuras, se desejado.
 
@@ -166,7 +166,7 @@ Não há imagens ou capturas de tela incluídas nesta versão; podem ser adicion
 
 O projeto não possui autenticação, multiusuário, banco de dados ou integração externa.
 
-Ferramentas de desenvolvimento e apoio de IA
+🤖 Ferramentas de desenvolvimento e apoio de IA
 
 O Hermes Agent foi utilizado como ferramenta de apoio durante o desenvolvimento, principalmente na implementação, organização e refinamento visual do frontend.
 
