@@ -1,0 +1,42 @@
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Cache e bytecode Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Segredos e configuração sensível
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Dados locais
+tarefas.json
+
+# Build e artefatos
+build/
+dist/
+*.egg-info/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# Editores e sistemas operacionais
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
