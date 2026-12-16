@@ -1,213 +1,182 @@
-🗓️ Assistente de Rotina
+# 🗓️ Assistente de Rotina — Streamlit
 
-Assistente de Rotina
+Aplicação web local desenvolvida em Python utilizando Streamlit para ajudar na organização de tarefas e no planejamento da rotina diária.
 
-O Assistente de Rotina é uma aplicação web local, construída com Streamlit, para ajudar pessoas a organizar tarefas e planejar o dia a dia. O projeto permite cadastrar tarefas, acompanhar status, filtrar a lista, concluir/cancelar/remover itens e obter uma sugestão de rotina com base no tempo disponível e nas prioridades.
+O projeto permite cadastrar tarefas, acompanhar seu status, definir prioridades e organizar uma rotina com base no tempo disponível, utilizando armazenamento local em JSON.
 
-A aplicação foi pensada como uma ferramenta simples e pessoal: os dados ficam salvos localmente em um arquivo JSON, sem banco de dados, nuvem, autenticação ou integrações externas.
+---
 
-🎯 Objetivo e problema
+## 🚀 Tecnologias utilizadas
 
-O problema é a organização das tarefas do dia a dia: muitas vezes as pendências não têm prioridade clara nem uma estimativa de tempo para serem executadas. O Assistente de Rotina busca resolver isso com:
+- 🐍 Python 3.13.6
+- ⚡ Streamlit 1.68.0
+- ✅ Pydantic 2.14.1
+- 📄 JSON - persistência local dos dados
+- 📦 Bibliotecas padrão do Python
 
-Um cadastro simples de tarefas, com título, descrição, duração e prioridade;
+---
 
-Uma visão rápida do total de tarefas, pendentes, concluídas e tempo pendente;
+## 📌 Funcionalidades
 
-Filtros para encontrar tarefas por status e prioridade;
+### 📊 Painel
+- Visualização do total de tarefas
+- Contagem de tarefas pendentes e concluídas
+- Visualização do tempo pendente
+- Prévia das três primeiras tarefas pendentes
+- Atalhos para as outras seções
 
-Uma sugestão de rotina que inclui, por prioridade, as tarefas que cabem no tempo disponível;
+### 📋 Gerenciamento de tarefas
+- Cadastro de tarefas
+- Definição de título, descrição, duração e prioridade
+- Listagem de tarefas em cartões
+- Filtros por status e prioridade
+- Conclusão, cancelamento e remoção de tarefas
+- Validação de títulos duplicados
+- Confirmação antes da remoção
 
-Armazenamento local, sem necessidade de servidores ou contas.
-
-📌 Funcionalidades implementadas
-
-📊 Painel
-
-Métricas de total, pendentes, concluídas e tempo pendente;
-
-Prévia das três primeiras tarefas pendentes;
-
-Atalhos para as outras seções.
-
-📋 Tarefas
-
-Listagem de tarefas em cartões;
-
-Filtros por status e prioridade;
-
-Limpeza de filtros;
-
-Ações para concluir, cancelar e remover tarefas pendentes.
-
-🔒 Confirmação e proteção
-
-Remoção exige confirmação;
-
-A remoção é bloqueada quando há título duplicado;
-
-A criação também recusa títulos duplicados.
-
-➕ Nova tarefa
-
-Formulário com título, descrição, duração em minutos e prioridade;
-
-Validação de título obrigatório, duração maior que zero e ausência de título duplicado.
-
-🗓️ Rotina
-
-Escolha de tempo disponível em horas ou minutos;
-
-Organização das tarefas pendentes por prioridade;
-
-Exibição de tarefas incluídas e não incluídas;
-
-Resumo de tempo usado, tempo restante e contagens.
-
-🧭 Navegação
-
-Sidebar com menu, marca e destaque da página ativa;
-
-As páginas são carregadas por roteamento na aplicação Streamlit.
-
-💾 Persistência
-
-As tarefas são salvas em tarefas.json na raiz do projeto.
+### 🗓️ Organização da rotina
+- Definição do tempo disponível em horas ou minutos
+- Organização das tarefas pendentes por prioridade
+- Identificação das tarefas que cabem no tempo disponível
+- Exibição das tarefas não selecionadas
+- Resumo do tempo utilizado e restante
 
 A sugestão de rotina é apenas um cálculo de apoio: ela não altera o status das tarefas. Tarefas concluídas ou canceladas não são incluídas na rotina.
 
-🚀 Tecnologias utilizadas
+### 💾 Persistência de dados
+- Armazenamento local utilizando JSON
+- Salvamento das tarefas em `tarefas.json`
+- Carregamento automático das tarefas ao iniciar a aplicação
 
-🐍 Python 3.13.6 — ambiente atual utilizado para executar o projeto.
+---
 
-⚡ Streamlit 1.68.0 — framework da interface web e da navegação entre páginas.
+## 🏗️ Estrutura do projeto
 
-✅ Pydantic 2.14.1 — modelos e validação dos dados de tarefa.
-
-📄 JSON — persistência local em tarefas.json.
-
-📦 Biblioteca padrão do Python — json, os, pathlib, enum, html e future.
-
-Não há banco de dados, framework frontend separado, build, JavaScript próprio, autenticação, integração cloud ou dependência externa de CDN. A interface usa CSS/HTML customizado dentro do Streamlit.
-
-📁 Estrutura de pastas e arquivos
-
+```text
 App.rotina/
-├── README.md
-├── requirements.txt
-├── .gitignore
+│
+├── frontend/
+│   ├── components/
+│   │   ├── badges.py
+│   │   ├── cards.py
+│   │   ├── layout.py
+│   │   └── metrics.py
+│   │
+│   ├── pages/
+│   │   ├── dashboard.py
+│   │   ├── new_task.py
+│   │   ├── routine.py
+│   │   └── tasks.py
+│   │
+│   ├── constants.py
+│   ├── navigation.py
+│   ├── styles.py
+│   └── utils.py
+│
 ├── app.py
 ├── interface.py
 ├── models.py
 ├── task_manager.py
-└── frontend/
-    ├── __init__.py
-    ├── constants.py
-    ├── navigation.py
-    ├── styles.py
-    ├── utils.py
-    ├── components/
-    │   ├── __init__.py
-    │   ├── badges.py
-    │   ├── cards.py
-    │   ├── layout.py
-    │   └── metrics.py
-    └── pages/
-        ├── __init__.py
-        ├── dashboard.py
-        ├── new_task.py
-        ├── routine.py
-        └── tasks.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-📌 Observações
+---
 
-interface.py é o ponto de entrada principal da aplicação web.
+## ⚙️ Como executar o projeto
 
-app.py é uma versão CLI legada, com menu no terminal; não é a interface principal e não deve ser confundida com interface.py.
+### 1. Clone o repositório
 
-venv/, .venv/ e __pycache__/ são ambientes/caches locais e não fazem parte do código-fonte a publicar.
+```bash
+git clone https://github.com/JoaoVT06/assistente-de-rotina.git
+```
 
-tarefas.json é criado localmente para armazenar os dados das tarefas e deve ser tratado como arquivo privado. Ele é ignorado pelo Git e, portanto, não faz parte da estrutura publicada no repositório.
+### 2. Entre na pasta do projeto
 
-⚙️ Instalação e execução no Windows/PowerShell
+```bash
+cd assistente-de-rotina
+```
 
-Ambiente virtual existente
+### 3. Crie um ambiente virtual
 
-No PowerShell, desde a raiz do projeto:
-
-cd "C:\caminho\para\App.rotina"
-.\venv\Scripts\Activate.ps1
-streamlit run interface.py
-
-No CMD, o equivalente é:
-
-cd "C:\caminho\para\App.rotina"
-venv\Scripts\activate
-streamlit run interface.py
-
-Também é possível executar diretamente o executável do Streamlit do ambiente virtual, sem ativar o terminal:
-
-.\venv\Scripts\streamlit.exe run interface.py
-
-O Streamlit abre normalmente em http://localhost:8501. Se a porta estiver ocupada, use outra porta:
-
-.\venv\Scripts\streamlit.exe run interface.py --server.port 8502
-
-Criando um ambiente novo
-
-Se o venv/ não existir ou for necessário recriá-lo, com Python 3 instalado:
-
-cd "C:\caminho\para\App.rotina"
+```bash
 python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+```
+
+### 4. Ative o ambiente virtual
+
+No Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Instale as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Inicie a aplicação
+
+```bash
 streamlit run interface.py
+```
 
-No CMD, a ativação é venv\Scripts\activate no lugar de .\venv\Scripts\Activate.ps1.
+A aplicação estará disponível em:
 
-O caminho C:\caminho\para\App.rotina deve ser substituído pelo local real da pasta do projeto.
+```text
+http://localhost:8501
+```
 
-💻 CLI legada
+---
 
-A versão em console app.py pode ser executada com:
+## 💾 Armazenamento de dados
 
-.\venv\Scripts\python.exe app.py
+As tarefas são armazenadas localmente no arquivo `tarefas.json`, localizado na raiz do projeto.
 
-Ela é uma ferramenta secundária/legada. A interface principal é a aplicação Streamlit iniciada com streamlit run interface.py.
+O arquivo é criado e atualizado conforme as tarefas são adicionadas, concluídas, canceladas ou removidas.
 
-💾 Persistência local em JSON
+Os dados permanecem no computador do usuário, sem necessidade de banco de dados, servidores ou integração com serviços externos.
 
-As tarefas são armazenadas em tarefas.json, na raiz do projeto. O arquivo é criado/atualizado quando uma tarefa é adicionada, concluída, cancelada ou removida. Se tarefas.json não existir, a aplicação começa com uma lista vazia e pode criar o arquivo ao salvar a primeira tarefa.
+> ⚠️ O arquivo `tarefas.json` é ignorado pelo `.gitignore` e não deve ser enviado ao GitHub, pois pode conter informações pessoais.
 
-O modelo de tarefa inclui:
+---
 
-Título;
+## 🎯 Objetivo do projeto
 
-Descrição opcional;
+Este projeto foi desenvolvido com o objetivo de praticar e aplicar conceitos de desenvolvimento utilizando Python, Pydantic e Streamlit.
 
-Duração em minutos;
+Entre os principais conceitos estudados estão:
 
-Prioridade (baixa, média ou alta);
+- Desenvolvimento de aplicações web com Streamlit
+- Programação orientada a objetos
+- Modelagem e validação de dados com Pydantic
+- Manipulação de arquivos JSON
+- Organização e modularização de código
+- Separação de responsabilidades
+- Tratamento de erros e validações
+- Desenvolvimento de interfaces e componentes reutilizáveis
 
-Status (pendente, concluída ou cancelada).
+---
 
-Todos os dados ficam locais no computador. Não há sincronização em nuvem, backup automático, banco de dados ou contas de usuário. Como o arquivo contém informações pessoais de rotina, ele não deve ser publicado no GitHub e deve ser tratado como dado privado. Para preservar uma cópia, faça backup manual do tarefas.json quando necessário.
-
-O .gitignore deste projeto já ignora tarefas.json para evitar publicar acidentalmente esses dados.
-
-📍 Estado atual
-
-A interface Streamlit está implementada e utilizável localmente. Este conjunto de arquivos iniciais de publicação inclui o README, as dependências e o .gitignore. Testes automatizados, CI e licença podem ser adicionados em etapas futuras, se desejado.
-
-Não há imagens ou capturas de tela incluídas nesta versão; podem ser adicionadas posteriormente.
-
-O projeto não possui autenticação, multiusuário, banco de dados ou integração externa.
-
-🤖 Ferramentas de desenvolvimento e apoio de IA
+## 🤖 Ferramentas de desenvolvimento e apoio de IA
 
 O Hermes Agent foi utilizado como ferramenta de apoio durante o desenvolvimento, principalmente na implementação, organização e refinamento visual do frontend.
 
 A ferramenta auxiliou na separação das páginas, criação de componentes reutilizáveis, organização dos arquivos e melhorias na interface.
 
 O desenvolvimento foi acompanhado por mim, incluindo a revisão das alterações e a validação do funcionamento da aplicação. A IA foi utilizada como apoio para acelerar o processo de desenvolvimento e aprendizado.
+
+---
+
+## 👨‍💻 Autor
+
+**João Vitor**
+
+Projeto desenvolvido para estudos e construção de portfólio em desenvolvimento com Python.
+
+---
+
+⭐ Se este projeto foi útil ou interessante, considere deixar uma estrela no repositório!
